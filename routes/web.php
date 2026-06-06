@@ -6,6 +6,7 @@ use App\Http\Controllers\Owner\DashboardController as OwnerDashboard;
 use App\Http\Controllers\Kurir\DashboardController as KurirDashboard;
 use App\Http\Controllers\Customer\HomeController as CustomerHome;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Customer\CustomerRegisterController;
 
 // Public routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -31,3 +32,16 @@ Route::middleware(['auth', 'role:kurir'])->prefix('kurir')->name('kurir.')->grou
 Route::middleware(['auth', 'role:cust'])->prefix('customer')->name('customer.')->group(function () {
     Route::get('/dashboard', [CustomerHome::class, 'index'])->name('dashboard');
 });
+
+
+// Route untuk Homepage
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
+// Route bawaan Breeze (Login/Register) - jangan dihapus
+require __DIR__.'/auth.php';
+
+
+// Route Register Customer
+Route::get('/register-customer', [CustomerRegisterController::class, 'showRegistrationForm'])
+    ->name('register.customer');
+Route::post('/register-customer', [CustomerRegisterController::class, 'register']);

@@ -9,8 +9,17 @@
         <!-- Menu Tengah (Hidden di HP) -->
         <div class="hidden md:flex items-center gap-8">
             <a href="{{ route('home') }}" class="text-gray-700 hover:text-blue-600 font-medium transition">Home</a>
-            <a href="#paket" class="text-gray-700 hover:text-blue-600 font-medium transition">Paket</a>
-            <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium transition">Tentang Kami</a>
+            <a href="{{ route('home') }}#paket" class="text-gray-700 hover:text-blue-600 font-medium transition">Paket</a>
+            <a href="{{ route('home') }}#about" class="text-gray-700 hover:text-blue-600 font-medium transition">Tentang Kami</a>
+
+            <!-- Menu Khusus Customer yang Sudah Login -->
+            @auth
+                @if(auth()->user()->level === 'cust')
+                    <a href="{{ route('customer.pesanan.index') }}" class="text-gray-700 hover:text-blue-600 font-medium transition">
+                        Pesanan Saya
+                    </a>
+                @endif
+            @endauth
         </div>
 
         <!-- Tombol Aksi (Kanan) -->

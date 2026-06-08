@@ -9,22 +9,35 @@ class Pemesanan extends Model
 {
     use HasFactory;
 
-    protected $table = 'pakets';
+    protected $table = 'pemesanans';
 
     protected $fillable = [
-        'nama_paket',
-        'jenis',
-        'kategori',
-        'jumlah_pax',
-        'harga_paket',
-        'deskripsi',
-        'foto1',
-        'foto2',
-        'foto3',
+        'id_pelanggan',
+        'jml_bayar',
+        'mc_jsa',
+        'tgl_pesan',
+        'status_pesan',
+        'total_pajak',
     ];
+
+    protected $casts = [
+        'tgl_pesan' => 'datetime',
+        'mc_jsa' => 'date',
+    ];
+
+    // ✅ TAMBAHKAN METHOD INI
+    public function pelanggan()
+    {
+        return $this->belongsTo(Pelanggan::class, 'id_pelanggan');
+    }
 
     public function detailPemesanans()
     {
-        return $this->hasMany(DetailPemesanan::class, 'id_paket');
+        return $this->hasMany(DetailPemesanan::class, 'id_pemesanan');
+    }
+
+    public function pengiriman()
+    {
+        return $this->hasOne(Pengiriman::class, 'id_pesan');
     }
 }

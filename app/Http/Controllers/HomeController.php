@@ -2,15 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Paket;
 
 class HomeController extends Controller
 {
-    /**
-     * Menampilkan halaman homepage (landing page)
-     */
     public function index()
     {
-        // Return view yang sudah kita pindahkan ke folder home/index.blade.php
-        return view('home.index');
+        // Ambil semua paket untuk ditampilkan di homepage
+        $pakets = Paket::latest()->take(6)->get();
+
+        return view('home.index', compact('pakets'));
     }
 }

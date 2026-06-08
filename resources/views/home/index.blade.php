@@ -96,95 +96,107 @@
         </div>
     </section>
 
-    <!-- Paket Section -->
-    <section id="paket" class="py-20 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 mb-4">Paket Catering Kami</h2>
-                <p class="text-xl text-gray-600">Pilih paket yang sesuai dengan kebutuhan acara Anda</p>
-            </div>
+   <!-- Paket Section -->
+<section id="paket" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Paket Catering Kami</h2>
+            <p class="text-xl text-gray-600">Pilih paket yang sesuai dengan kebutuhan acara Anda</p>
+        </div>
 
+        @if($pakets->count() > 0)
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Paket Card 1 -->
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2">
-                    <div class="relative">
-                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&h=400&fit=crop"
-                             alt="Paket Nasi Box"
-                             class="w-full h-56 object-cover">
-                        <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                            Populer
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Paket Nasi Box A</h3>
-                        <p class="text-gray-600 mb-4">Nasi, Ayam Goreng, Sayur, Lalapan, Sambal, Buah, Air Mineral</p>
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <span class="text-3xl font-bold text-orange-500">Rp 25.000</span>
-                                <span class="text-gray-500 text-sm">/pax</span>
-                            </div>
-                            <button class="px-6 py-3 bg-orange-500 text-white rounded-lg font-semibold hover:bg-orange-600 transition">
-                                Pesan
-                            </button>
-                        </div>
-                    </div>
-                </div>
+                @foreach($pakets as $paket)
+                    <!-- Paket Card -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2">
+                        <div class="relative">
+                            @if($paket->foto1)
+                                <img src="{{ asset('storage/' . $paket->foto1) }}"
+                                     alt="{{ $paket->nama_paket }}"
+                                     class="w-full h-56 object-cover">
+                            @else
+                                <div class="w-full h-56 bg-gradient-to-br from-orange-100 to-red-100 flex items-center justify-center">
+                                    <svg class="w-20 h-20 text-orange-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                            @endif
 
-                <!-- Paket Card 2 -->
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2">
-                    <div class="relative">
-                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&h=400&fit=crop"
-                             alt="Paket Prasmanan"
-                             class="w-full h-56 object-cover">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Paket Prasmanan</h3>
-                        <p class="text-gray-600 mb-4">Aneka Lauk Pauk, Nasi, Sayur, Soup, Dessert, Teh/Jus</p>
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <span class="text-3xl font-bold text-orange-500">Rp 65.000</span>
-                                <span class="text-gray-500 text-sm">/pax</span>
+                            <!-- Badge -->
+                            <div class="absolute top-4 right-4">
+                                <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                                    Tersedia
+                                </span>
                             </div>
-                            <button class="px-6 py-3 bg-orange-500 text-white rounded-lg font-semibold hover:bg-orange-600 transition">
-                                Pesan
-                            </button>
                         </div>
-                    </div>
-                </div>
 
-                <!-- Paket Card 3 -->
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2">
-                    <div class="relative">
-                        <img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=600&h=400&fit=crop"
-                             alt="Paket Premium"
-                             class="w-full h-56 object-cover">
-                        <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                            Premium
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Paket Premium</h3>
-                        <p class="text-gray-600 mb-4">Menu Special, Steak, Seafood, Salad, Dessert Premium, Minuman</p>
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <span class="text-3xl font-bold text-orange-500">Rp 150.000</span>
-                                <span class="text-gray-500 text-sm">/pax</span>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-semibold">
+                                    {{ $paket->jenis }}
+                                </span>
+                                <span class="text-gray-500 text-sm">• {{ $paket->jumlah_pax }} Pax</span>
                             </div>
-                            <button class="px-6 py-3 bg-orange-500 text-white rounded-lg font-semibold hover:bg-orange-600 transition">
-                                Pesan
-                            </button>
+
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">{{ $paket->nama_paket }}</h3>
+                            <p class="text-gray-600 mb-4">{{ Str::limit($paket->deskripsi, 100) }}</p>
+
+                            <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+                                <div>
+                                    <span class="text-3xl font-bold text-orange-500">Rp {{ number_format($paket->harga_paket, 0, ',', '.') }}</span>
+                                    <span class="text-gray-500 text-sm">/pax</span>
+                                </div>
+
+                                @auth
+                                    @if(auth()->user()->level === 'cust')
+                                        <a href="{{ route('customer.paket.pesan', $paket) }}" class="px-6 py-3 bg-orange-500 text-white rounded-lg font-semibold hover:bg-orange-600 transition">
+                                            Pesan
+                                        </a>
+                                    @else
+                                        <span class="px-6 py-3 bg-gray-300 text-gray-600 rounded-lg font-semibold cursor-not-allowed">
+                                            Login sebagai Customer
+                                        </span>
+                                    @endif
+                                @else
+                                    <a href="{{ route('login') }}" class="px-6 py-3 bg-orange-500 text-white rounded-lg font-semibold hover:bg-orange-600 transition">
+                                        Pesan
+                                    </a>
+                                @endauth
+                            </div>
                         </div>
                     </div>
-                </div>
+                @endforeach
             </div>
 
-            <div class="text-center mt-12">
-                <a href="#" class="inline-block px-8 py-4 bg-white text-orange-500 border-2 border-orange-500 rounded-full font-semibold hover:bg-orange-50 transition">
-                    Lihat Semua Paket
+            <!-- Lihat Semua Button -->
+            @auth
+                @if(auth()->user()->level === 'cust')
+                    <div class="text-center mt-12">
+                        <a href="{{ route('customer.dashboard') }}" class="inline-block px-8 py-4 bg-white text-orange-500 border-2 border-orange-500 rounded-full font-semibold hover:bg-orange-50 transition">
+                            Lihat Semua Paket →
+                        </a>
+                    </div>
+                @endif
+            @else
+                <div class="text-center mt-12">
+                    <a href="{{ route('login') }}" class="inline-block px-8 py-4 bg-white text-orange-500 border-2 border-orange-500 rounded-full font-semibold hover:bg-orange-50 transition">
+                        Login untuk Pesan →
+                    </a>
+                </div>
+            @endauth
+        @else
+            <!-- Empty State -->
+            <div class="bg-white rounded-2xl shadow-lg p-12 text-center">
+                <div class="text-7xl mb-4">📦</div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-2">Belum Ada Paket</h3>
+                <p class="text-gray-600 mb-6">Paket catering akan segera tersedia. Silakan hubungi kami untuk informasi lebih lanjut.</p>
+                <a href="https://wa.me/6281234567890" class="inline-block px-6 py-3 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 transition">
+                    💬 Hubungi Kami
                 </a>
             </div>
-        </div>
-    </section>
+        @endif
+    </div>
+</section>
 
     <!-- CTA Section -->
     <section class="py-20 bg-gradient-to-r from-orange-500 to-red-500">

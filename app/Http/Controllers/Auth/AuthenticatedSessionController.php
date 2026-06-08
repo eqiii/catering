@@ -28,9 +28,20 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
-    }
+        // Redirect berdasarkan level user
+        $user = Auth::user();
 
+        $redirectRoutes = [
+            'admin' => 'admin.dashboard',
+            'owner' => 'owner.dashboard',
+            'kurir' => 'kurir.dashboard',
+            'cust' => 'customer.dashboard',
+        ];
+
+        $redirectRoute = $redirectRoutes[$user->level] ?? 'home';
+
+        return redirect()->intended(route($redirectRoute));
+    }
     /**
      * Destroy an authenticated session.
      */

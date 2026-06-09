@@ -18,6 +18,8 @@ class Pemesanan extends Model
         'tgl_pesan',
         'status_pesan',
         'total_pajak',
+        'bukti_bayar',       // ✅ Tambah ini
+        'status_bayar',      // ✅ Tambah ini
     ];
 
     protected $casts = [

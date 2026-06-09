@@ -8,7 +8,7 @@ class HomeController extends Controller
 {
     public function index()
     {
-        // Ambil semua paket untuk ditampilkan di homepage
+        // Ambil 6 paket terbaru untuk homepage
         $pakets = Paket::latest()->take(6)->get();
 
         return view('home.index', compact('pakets'));

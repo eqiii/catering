@@ -46,8 +46,8 @@ Route::middleware(['auth', 'role:owner'])->prefix('owner')->name('owner.')->grou
 // ============================================================
 Route::middleware(['auth', 'role:kurir'])->prefix('kurir')->name('kurir.')->group(function () {
     Route::get('/dashboard', [KurirDashboard::class, 'index'])->name('dashboard');
+    Route::patch('/pengiriman/{pemesanan}', [KurirDashboard::class, 'updateStatus'])->name('update-status');
 });
-
 // ============================================================
 // CUSTOMER ROUTES (Login + Role: Customer)
 // ============================================================

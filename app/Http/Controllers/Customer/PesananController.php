@@ -49,12 +49,13 @@ class PesananController extends Controller
         }
 
         // 4. Simpan ke database dengan transaction
-        DB::transaction(function () use ($pelanggan, $paket, $subtotal, $pajak, $total_bayar) {
+        DB::transaction(function () use ($pelanggan, $paket, $subtotal, $pajak, $total_bayar, $validated, $request) {
             // a. Buat record di tabel pemesanans
             $pemesanan = Pemesanan::create([
-                'id_pelanggan' => $pelanggan->id, // ✅ Pakai ID pelanggan, bukan user
+                'id_pelanggan' => $pelanggan->id,
+                'alamat_pengiriman' => $validated['alamat_pengiriman'], // ✅ TAMBAH INI
                 'jml_bayar' => $total_bayar,
-                'mc_jsa' => request('tanggal_acara'),
+                'mc_jsa' => $request->tanggal_acara,
                 'tgl_pesan' => now(),
                 'status_pesan' => 'Menunggu Konfirmasi',
                 'total_pajak' => $pajak,

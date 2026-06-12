@@ -39,6 +39,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 // ============================================================
 Route::middleware(['auth', 'role:owner'])->prefix('owner')->name('owner.')->group(function () {
     Route::get('/dashboard', [OwnerDashboard::class, 'index'])->name('dashboard');
+    Route::get('/download-laporan', [OwnerDashboard::class, 'downloadLaporan'])->name('download-laporan');
 });
 
 // ============================================================
@@ -66,3 +67,4 @@ Route::middleware(['auth', 'role:cust'])->prefix('customer')->name('customer.')-
 // AUTH ROUTES (Bawaan Laravel Breeze - JANGAN DIHAPUS)
 // ============================================================
 require __DIR__ . '/auth.php';
+
